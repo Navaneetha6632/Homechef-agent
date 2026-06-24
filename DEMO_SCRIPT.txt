@@ -1,0 +1,50 @@
+[0:00 - HOOK]
+Imagine standing in front of your fridge, wondering what to cook, but having to navigate severe food allergies or a strict diet like gluten-free or vegan. It is not just about choosing a recipe; it is about ensuring that what you cook is 100% safe without having to manually research every single ingredient and its potential substitutes.
+
+(pause)
+
+[0:20 - WHAT IT IS]
+Hi everyone, today I am excited to present the HomeChef Agent. This is an intelligent, secure, and allergen-aware cooking assistant built on the Google Agent Development Kit, or ADK. It belongs to the Concierge Agents track, serving as a stateful, interactive personal kitchen assistant.
+
+(pause)
+
+[0:40 - SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see from our cover banner, HomeChef Agent is designed to be your personalized, secure, and allergen-aware cooking companion that takes the stress out of meal planning by matching what you have on hand with what is safe to eat.
+
+(pause)
+
+[1:00 - ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's take a look at how this system actually works under the hood. 
+First, when a user enters a query, it immediately passes through our Security Checkpoint node. This node scrubs PII, blocks prompt injections, and screens for toxic substances.
+Once verified, the query goes to our central Orchestrator. 
+The Orchestrator utilizes the AgentTool pattern to coordinate two specialized sub-agents: the Recipe Planner, which designs the culinary options, and the Nutrition Expert, which checks compliance.
+Both sub-agents connect to our local Model Context Protocol, or MCP, server to fetch real-time substitutions and seasoning ideas.
+Finally, before showing the result, the workflow pauses at the Human Approval node for human-in-the-loop verification, allowing the user to request adjustments.
+
+(pause)
+
+[2:00 - LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's see this in action. I am going to input: "I have chicken, broccoli, and soy sauce. I am looking for a quick dinner. I'm on a gluten-free diet."
+(pause)
+Watch the screen. The Security Checkpoint validates the query and prints a structured JSON audit log. 
+Then, the Orchestrator delegates the work. The Nutritionist identifies that regular soy sauce contains gluten and runs the MCP tool to automatically suggest tamari or coconut aminos instead. 
+Now, the workflow halts. The playground UI displays a card showing the recipe and warnings, asking us to approve the suggestion.
+I will reply: "no, make it spicy and add garlic". 
+(pause)
+The loop routes this adjustment back to the Orchestrator, which regenerates the proposal. 
+Finally, when I reply "yes", the approved recipe is finalized and printed.
+
+(pause)
+
+[3:00 - SECURITY & MCP]
+To make sure our agent is completely secure, the Security Checkpoint scrubs emails and phone numbers, blocks prompt injection bypasses, and filters out non-food toxic keywords like "bleach".
+Our MCP server is lightweight and runs locally using standard python stdio, providing instant ingredient substitutions, cooking temp conversions, and seasoning recommendations directly to the agents.
+
+(pause)
+
+[3:30 - IMPACT / CLOSE]
+HomeChef Agent makes home cooking safer, reduces food waste, and gives people with food restrictions absolute peace of mind. It shows how multi-agent collaboration and human-in-the-loop design can build an assistant you can trust. 
+Thank you!
